@@ -1,0 +1,41 @@
+{
+  "tasks": [
+    {
+      "name": "CSK_Probe",
+      "trigger": "23:30",
+      "exec_limit": "PT5M",
+      "args": "probe",
+      "wake_to_run": true,
+      "start_when_available": true
+    },
+    {
+      "name": "CSK_Book",
+      "trigger": "23:55",
+      "exec_limit": "PT8M",
+      "args": "book",
+      "wake_to_run": true,
+      "start_when_available": true
+    },
+    {
+      "name": "CSK_CancelRefill",
+      "trigger": "02:00",
+      "exec_limit": "PT3H30M",
+      "args": "cancel-refill",
+      "wake_to_run": true,
+      "start_when_available": false
+    },
+    {"name": "CSK_Cancel_14", "trigger": "13:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_15", "trigger": "14:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_16", "trigger": "15:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_17", "trigger": "16:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_18", "trigger": "17:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_19", "trigger": "18:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_20", "trigger": "19:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_21", "trigger": "20:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Cancel_22", "trigger": "21:58", "exec_limit": "PT5M", "args": "cancel", "wake_to_run": false, "start_when_available": true},
+    {"name": "CSK_Remind_06", "trigger": "06:00", "exec_limit": "PT2M", "args": "remind", "wake_to_run": false, "start_when_available": false},
+    {"name": "CSK_Remind_08", "trigger": "08:00", "exec_limit": "PT2M", "args": "remind", "wake_to_run": false, "start_when_available": false},
+    {"name": "CSK_Remind_10", "trigger": "10:00", "exec_limit": "PT2M", "args": "remind", "wake_to_run": false, "start_when_available": false},
+    {"name": "CSK_Remind_12", "trigger": "12:00", "exec_limit": "PT2M", "args": "remind", "wake_to_run": false, "start_when_available": false}
+  ]
+}

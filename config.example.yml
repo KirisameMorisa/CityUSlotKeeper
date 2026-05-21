@@ -1,0 +1,64 @@
+# CSK config — copy to config.yml and edit
+
+resources:
+  primary_id: "95f60c1e-f037-438f-afb0-5ed187145908"  # Study Carrel - 119
+  fallback_ids:        # BOOK falls back to these when primary loses a slot
+    "Study Carrel - 113": "03b16231-f374-4981-8cd2-9ea07103a02e"
+    "Study Carrel - 114": "7b33d6fb-273c-4957-afa0-a05637bf6138"
+    "Study Carrel - 115": "b0b8a09c-8658-4c8b-a985-ce60cff23727"
+  tracked_extra:       # Extra carrels CANCEL/RECONCILE should also scan
+    # CSK never books these automatically, but if you manually book them,
+    # add them here so cancel/reconcile can see and manage them.
+    # Example:
+    #   "Study Carrel - 111": "<uuid-from-platform>"
+
+window:
+  start_hour: 14         # First bookable slot of the day (inclusive)
+  end_hour: 23           # Last bookable hour (exclusive); slots up to 22-23
+  advance_days: 4        # We fire at midnight to grab (today + 4)
+
+booking_titles:
+  A: "1"                 # Title used in POST body. 1=Project, 2=Study, 3=Others
+  B: "2"
+
+quota:
+  weekly: 20             # Per-account weekly quota (Mon-Sun)
+
+owners:
+  A_username: "your_cityu_eid_A"   # CityU EID (e.g. "abcdefg4"), used to filter Owner field in GETs
+  B_username: "your_cityu_eid_B"   # Second account's EID (e.g. partner / sibling)
+
+ntp:
+  servers: ["pool.ntp.org", "time.windows.com", "time.google.com"]
+  samples_per_server: 4
+  timeout_s: 2.0
+  abort_if_rtt_ns_above: 100000000   # 100 ms — abort BOOK if NTP RTT worse
+
+book:
+  pool_size: 8
+  burst_rate_hz: 100
+  burst_deadline_s: 1.5
+  warm_up_count: 8
+  hot_window_ms: 200
+
+cancel_refill:
+  random_window_start: "02:00"
+  random_window_end:   "05:00"
+  max_gap_ns: 200000000   # 200 ms — alert if A.cancel→B.book gap exceeds this
+
+cancel:
+  fire_offset_before_hour_s: 5    # Fire at X:59:55
+
+remind:
+  hours_before: 2
+
+playwright:
+  headless: true
+
+paths:
+  state_file: "./state.json"
+  logs_dir: "./logs"
+
+logging:
+  level: "INFO"
+  retention_days: 30

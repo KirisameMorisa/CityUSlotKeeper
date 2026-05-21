@@ -1,0 +1,30 @@
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+.idea/
+.vscode/
+.pytest_cache/
+.claude/
+
+# Runtime artifacts (contain user EIDs, JWT tokens, booking history)
+config.yml
+state.json
+state.lock
+state.tmp
+cancel_refill.lock
+logs/
+*.log
+
+# Internal developer notes (review docs, plans)
+REVIEW.md
+docs/plans/
+docs/reviews/
+
+# Spike-only artifacts (may contain captured login traffic, EIDs)
+spike/login.har
+spike/login_requests.jsonl
+spike/page*.html
+spike/session_storage.json
+spike/rate_limit*.json
